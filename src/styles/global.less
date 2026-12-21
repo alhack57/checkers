@@ -1,0 +1,153 @@
+* {
+  box-sizing: border-box;
+}
+
+body, h1, h2, p {
+  margin: 0;
+}
+
+body {
+  background: #f6f4ec;
+  color: @pine;
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+#app {
+  width: min(92%, calc(clamp(470px, 78vh, 680px) + 400px));
+  margin: 0 auto;
+  padding: clamp(20px, 4vh, 48px) 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid @line;
+  margin-bottom: clamp(24px, 4vh, 44px);
+
+  &__title, &__restart {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__title {
+    font: bold 36px/1 Georgia, serif;
+    letter-spacing: -1px;
+  }
+
+  &__restart {
+    color: @pine;
+    font: 600 15px Arial, sans-serif;
+    border-radius: 25px;
+    background: transparent;
+    border: 1px solid;
+    padding: 12px 20px;
+    cursor: pointer;
+
+    &:hover, &:focus-visible {
+      color: @white;
+      background: @pine;
+    }
+  }
+}
+
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 30vw, 336px);
+  grid-template-areas:
+    "board turn"
+    "board players"
+    "board rules";
+  grid-template-rows: 1fr auto 1fr;
+  gap: clamp(20px, 3vh, 32px) clamp(24px, 5vw, 64px);
+
+  p {
+    color: @muted;
+    font-size: 15px;
+  }
+
+  &__turn {
+    grid-area: turn;
+    align-self: end;
+    h2 {
+      margin-bottom: 10px;
+      font: 500 clamp(32px, 3.5vw, 44px)/1.15 Georgia, serif;
+      letter-spacing: -1px;
+    }
+  }
+
+  &__players {
+    grid-area: players;
+    display: grid;
+    gap: 12px;
+  }
+
+  &__rules {
+    grid-area: rules;
+    border-top: 1px solid @line;
+    padding-top: 18px;
+    h2 { font-size: 17px; }
+    p { margin-top: 8px; }
+  }
+}
+
+.piece {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 20%, @white, #fffbec 44%, #dac9a7);
+  box-shadow: inset 0 1px 1px #ffffffc9, 0 2px 0 #bfae91, 0 4px 6px #26120555;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 14%;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 2px #0004, 0 1px 1px #ffffff80;
+  }
+
+  &--black {
+    background: radial-gradient(circle at 32% 20%, #505453, @black 65%, #111);
+    box-shadow: inset 0 1px 1px #ffffff60, 0 2px 0 #080909, 0 4px 6px #26120566;
+    &::before { box-shadow: inset 0 1px 2px #000b, 0 1px 1px #ffffff45; }
+  }
+}
+
+@media (max-width: 760px) {
+  #app {
+    width: min(93%, 520px);
+    padding-top: 16px;
+  }
+  .header {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    &__title {
+      font-size: 28px;
+      gap: 6px;
+      svg { width: 26px; }
+    }
+    &__restart {
+      padding: 9px 12px;
+      font-size: 13px;
+      gap: 6px;
+    }
+  }
+  .game {
+    grid-template: "turn" auto "players" auto "board" auto "rules" auto / 1fr;
+    row-gap: 16px;
+    p { font-size: 14px; }
+    &__turn h2 {
+      font-size: 28px;
+      margin-bottom: 5px;
+    }
+    &__players {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    &__rules { margin-top: 8px; }
+  }
+}
